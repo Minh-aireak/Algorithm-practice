@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test thuật toán</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#6366f1; --ok:#22c55e; --bad:#ef4444; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; gap:10px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
+  header b { margin-right:auto; }
+  button, select { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px 14px; cursor:pointer; }
+  button.primary, button.active { background:var(--accent); border-color:var(--accent); }
+  button:disabled { opacity:.4; cursor:default; }
+  #timer { font:600 19px Consolas, monospace; }
+  #timer.low { color:var(--bad); }
+  .layout { flex:1; display:flex; min-height:0; }
+  aside { width:290px; flex:none; overflow:auto; border-right:1px solid var(--line); padding:8px; }
+  aside h3 { margin:18px 4px 0; padding-top:10px; border-top:1px solid var(--line); color:#a5b4fc; font-size:14px; }
+  aside h3:first-child { margin-top:4px; padding-top:0; border-top:0; }
+  aside a { display:flex; justify-content:space-between; gap:6px; padding:5px 8px; border-radius:6px; cursor:pointer; }
+  aside a:hover { background:var(--panel); }
+  aside a.on { background:var(--accent); }
+  main { flex:1; overflow:auto; padding:18px 24px; }
+  .wrap { max-width:920px; margin:0 auto; }
+  h2 { margin:0 0 4px; }
+  textarea { width:100%; height:340px; resize:vertical; background:#0b1120; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:12px; font:14px/1.5 Consolas, monospace; tab-size:4; white-space:pre; }
+  pre { background:#0b1120; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font:13px/1.5 Consolas, monospace; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+  .case { border:1px solid var(--line); border-left:4px solid var(--ok); border-radius:6px; padding:6px 10px; margin:6px 0; font:13px/1.5 Consolas, monospace; white-space:pre-wrap; }
+  .case.fail { border-left-color:var(--bad); }
+  .muted { color:var(--muted); }
+  .ok { color:var(--ok); }
+  .bad { color:var(--bad); }
+  label.opt { display:block; padding:9px 12px; border:1px solid var(--line); border-radius:8px; margin:6px 0; cursor:pointer; }
+  label.opt.right { border-color:var(--ok); background:#052e16; }
+  label.opt.wrong { border-color:var(--bad); background:#450a0a; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; }
+  tr[data-key] { cursor:pointer; }
+  @media (max-width: 760px) { .layout { flex-direction:column; } aside { width:auto; max-height:180px; } }
+</style>
+</head>
+<body>
+<header>
+  <b>Test thuật toán</b>
+  <button id="tabPractice">Luyện tập</button>
+  <button id="tabExam">Thi thử</button>
+  <span id="timer"></span>
+  <button id="submit" class="primary" hidden>Nộp bài</button>
+</header>
+<div class="layout">
+  <aside id="list"></aside>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const store = {
+  get: (k, fallback) => JSON.parse(localStorage.getItem('algo.' + k)) ?? fallback,
+  set: (k, v) => localStorage.setItem('algo.' + k, JSON.stringify(v)),
+};
+
+let data;
+let mode = 'practice';
+let current = 'p1';
+let grading = false;
+const passed = new Set(store.get('passed', []));
+const drafts = store.get('drafts', {});
+let exam = store.get('exam', null);
+const revealed = new Set();   // "mode:key" whose answer is open
+const lastRun = {};           // "mode:key" -> run result, or the option picked in practice
+
+const isCode = (key) => key[0] === 'p';
+const item = (key) => isCode(key) ? data.problems.find((p) => 'p' + p.id === key) : data.quiz.find((q) => q.id === key);
+const examRunning = () => !!exam && !exam.submitted;
+const saveExam = () => store.set('exam', exam);
+
+async function run(key, code, samplesOnly) {
+  const res = await fetch('/api/run', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Algo-Test': '1' },
+    body: JSON.stringify({ id: item(key).id, code, samplesOnly }),
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+const offline = (e) => 'Không gọi được máy chấm. Kiểm tra cửa sổ start.bat còn mở không.\n' + e.message;
+
+function score(key) {
+  if (!isCode(key)) return [exam.answers[key] === item(key).answer ? 2 : 0, 2];
+  const r = exam.results[key];
+  return [r && r.total ? Math.round(100 * r.passed / r.total) / 10 : 0, 10];
+}
+
+function resultHtml(r) {
+  if (!r) return '';
+  if (r.running) return '<p class="muted">Đang biên dịch và chạy…</p>';
+  if (r.error) return `<pre class="bad">${esc(r.error)}</pre>`;
+  if (r.compileError) return `<p class="bad"><b>Lỗi biên dịch</b></p><pre>${esc(r.compileError)}</pre>`;
+  const head = `<p class="${r.passed === r.total ? 'ok' : 'bad'}"><b>Đúng ${r.passed}/${r.total} test</b>${r.timedOut ? ' (quá thời gian 5 giây)' : ''}</p>`;
+  const cases = r.results.map((t) =>
+    `<div class="case ${t.pass ? '' : 'fail'}">${t.pass ? '✔' : '✘'} ${esc(t.label)}\nMong đợi: ${esc(t.want)}\nBạn trả về: ${esc(t.got)}</div>`).join('');
+  return head + cases + (r.output ? `<p class="muted">Phần bạn in ra:</p><pre>${esc(r.output)}</pre>` : '');
+}
+
+function renderList() {
+  const link = (key, label, mark) =>
+    `<a data-key="${key}" class="${key === current ? 'on' : ''}"><span>${esc(label)}</span><span>${mark}</span></a>`;
+  let html = '';
+  if (mode === 'practice') {
+    let number = 0;
+    for (const form of data.forms) {
+      const inForm = data.problems.filter((p) => p.form === form.id);
+      html += `<h3>${esc(form.name)}</h3>` + inForm.map((p) =>
+        link('p' + p.id, `${++number}. ${p.title}`, passed.has('p' + p.id) ? '✔' : '')).join('');
+    }
+    html += '<h3>Tư duy logic</h3>' + data.quiz.map((q, i) => link(q.id, `L${i + 1}. ${q.title}`, passed.has(q.id) ? '✔' : '')).join('');
+  } else if (exam) {
+    html += link('summary', exam.submitted ? 'Kết quả' : 'Tổng quan', '');
+    html += exam.keys.map((key, i) => {
+      const touched = key in exam.codes || key in exam.answers;
+      const mark = exam.submitted ? score(key).join('/') : touched ? '●' : '';
+      return link(key, `Câu ${i + 1}. ${item(key).title}`, mark);
+    }).join('');
+  }
+  $('#list').innerHTML = html;
+}
+
+function setupHtml() {
+  const select = (id, options, chosen) =>
+    `<select id="${id}">${options.map((o) => `<option ${o === chosen ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+  return `<h2>Thi thử</h2>
+    <p>Đề lấy ngẫu nhiên, mỗi bài code thuộc một dạng khác nhau. Trước khi nộp, "Chạy thử" chỉ chấm 2 ví dụ và chưa xem được đáp án.
+    Nộp bài (hoặc hết giờ) sẽ chấm toàn bộ test và mở đáp án.</p>
+    <div class="row">Số bài code ${select('nCode', [3, 4, 5], 4)} Câu logic ${select('nQuiz', [0, 3, 5], 3)}
+    Thời gian ${select('mins', [30, 45, 60], 45)} phút <button class="primary" id="start">Bắt đầu</button></div>`;
+}
+
+function summaryHtml() {
+  if (!exam.submitted) {
+    return `<h2>Đang thi</h2><p>Chọn từng câu ở cột trái. Bài làm được lưu tự động. Làm xong thì bấm "Nộp bài".</p>
+      <div class="row"><button id="again">Bỏ đề này</button></div>`;
+  }
+  const rows = exam.keys.map((key, i) => {
+    const [got, max] = score(key);
+    return `<tr data-key="${key}"><td>Câu ${i + 1}</td><td>${esc(item(key).title)}</td><td class="${got === max ? 'ok' : 'bad'}">${got}/${max}</td></tr>`;
+  }).join('');
+  const got = exam.keys.reduce((sum, key) => sum + score(key)[0], 0);
+  const max = exam.keys.reduce((sum, key) => sum + score(key)[1], 0);
+  return `<h2>Kết quả: ${Math.round(got * 10) / 10}/${max} điểm (${max ? Math.round(100 * got / max) : 0}%)</h2>
+    <p class="muted">Bấm vào từng câu để xem test sai và đáp án.</p><table>${rows}</table>
+    <div class="row"><button class="primary" id="again">Làm đề khác</button></div>`;
+}
+
+function codeHtml(key) {
+  const p = item(key);
+  const tag = `${mode}:${key}`;
+  const inExam = mode === 'exam';
+  const locked = inExam && !exam.submitted;
+  const code = (inExam ? exam.codes[key] : drafts[key]) ?? p.starter;
+  const result = lastRun[tag] ?? (inExam ? exam.results[key] : undefined);
+  return `<h2>${esc(p.title)}</h2><div class="muted">${esc(p.formName)}</div>
+    <p>${esc(p.statement)}</p><pre>${esc(p.examples)}</pre>
+    ${locked ? '' : `<details><summary>Gợi ý</summary><p>${esc(p.hint)}</p></details>`}
+    <textarea id="code" spellcheck="false">${esc(code)}</textarea>
+    <div class="row">
+      <button class="primary" id="run">▶ Chạy thử (Ctrl+Enter)</button>
+      <button id="answer" ${locked ? 'disabled title="Nộp bài rồi mới xem được"' : ''}>${revealed.has(tag) ? 'Ẩn đáp án' : 'Xem đáp án'}</button>
+      <button id="reset">Viết lại từ đầu</button>
+    </div>
+    <div id="result">${resultHtml(result)}</div>
+    ${revealed.has(tag) && !locked ? `<h3>Đáp án</h3><pre>${esc(p.solution)}</pre><p><b>Giải thích:</b> ${esc(p.explain)}</p>` : ''}`;
+}
+
+function quizHtml(key) {
+  const q = item(key);
+  const inExam = mode === 'exam';
+  const picked = inExam ? exam.answers[key] : lastRun[`practice:${key}`];
+  const show = inExam ? exam.submitted : picked !== undefined || revealed.has(`practice:${key}`);
+  const options = q.options.map((o, i) => {
+    const cls = !show ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : '';
+    return `<label class="opt ${cls}"><input type="radio" name="opt" value="${i}" ${i === picked ? 'checked' : ''} ${inExam && exam.submitted ? 'disabled' : ''}> ${esc(o)}</label>`;
+  }).join('');
+  return `<h2>${esc(q.title)}</h2><p>${esc(q.question)}</p>${options}
+    ${inExam ? '' : '<div class="row"><button id="answer">Xem đáp án</button></div>'}
+    ${show ? `<p><b>Đáp án: ${esc(q.options[q.answer])}.</b> ${esc(q.explain)}</p>` : ''}`;
+}
+
+function renderView() {
+  let html;
+  if (mode === 'exam' && !exam) html = setupHtml();
+  else if (mode === 'exam' && current === 'summary') html = summaryHtml();
+  else html = isCode(current) ? codeHtml(current) : quizHtml(current);
+  $('#view').innerHTML = html;
+}
+
+function render() {
+  $('#tabPractice').classList.toggle('active', mode === 'practice');
+  $('#tabExam').classList.toggle('active', mode === 'exam');
+  // Practice mode shows every answer, so it is closed while a test is running.
+  $('#tabPractice').disabled = examRunning();
+  $('#submit').hidden = !(mode === 'exam' && examRunning());
+  renderList();
+  renderView();
+  tick();
+}
+
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startExam() {
+  const keys = shuffle(data.forms).slice(0, +$('#nCode').value)
+    .map((f) => 'p' + shuffle(data.problems.filter((p) => p.form === f.id))[0].id);
+  keys.push(...shuffle(data.quiz).slice(0, +$('#nQuiz').value).map((q) => q.id));
+  exam = { keys, end: Date.now() + +$('#mins').value * 60000, codes: {}, answers: {}, results: {}, submitted: false };
+  for (const tag of Object.keys(lastRun)) if (tag.startsWith('exam:')) delete lastRun[tag];
+  for (const tag of [...revealed]) if (tag.startsWith('exam:')) revealed.delete(tag);
+  current = keys[0];
+  saveExam();
+  render();
+}
+
+async function submitExam() {
+  if (grading || !examRunning()) return;
+  grading = true;
+  $('#submit').disabled = true;
+  mode = 'exam';
+  current = 'summary';
+  renderList();
+  $('#view').innerHTML = '<h2>Đang chấm bài…</h2><p class="muted">Mỗi bài mất vài giây.</p>';
+  const submitting = exam;
+  try {
+    for (const key of submitting.keys.filter(isCode)) {
+      submitting.results[key] = await run(key, submitting.codes[key] ?? item(key).starter, false);
+    }
+    submitting.submitted = true;
+    for (const tag of Object.keys(lastRun)) if (tag.startsWith('exam:')) delete lastRun[tag];
+    saveExam();
+    render();
+  } catch (e) {
+    $('#view').innerHTML = `<h2>Chưa nộp được</h2><pre class="bad">${esc(offline(e))}</pre><p>Bài làm vẫn còn. Mở lại start.bat rồi bấm "Nộp bài".</p>`;
+  } finally {
+    grading = false;
+    $('#submit').disabled = false;
+  }
+}
+
+function tick() {
+  if (!data) return;
+  const timer = $('#timer');
+  if (!examRunning()) { timer.textContent = ''; return; }
+  const left = Math.max(0, exam.end - Date.now());
+  const seconds = Math.ceil(left / 1000);
+  timer.textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+  timer.classList.toggle('low', seconds < 300);
+  // Time up: submit once. If grading failed, the user presses the button again.
+  if (!left && !exam.timedOut) {
+    exam.timedOut = true;
+    saveExam();
+    submitExam();
+  }
+}
+
+async function runCurrent() {
+  if (!isCode(current) || !$('#code')) return;
+  const key = current;
+  const tag = `${mode}:${key}`;
+  const samplesOnly = mode === 'exam' && !exam.submitted;
+  const paint = () => {
+    if (tag === `${mode}:${current}` && $('#result')) $('#result').innerHTML = resultHtml(lastRun[tag]);
+  };
+  const code = $('#code').value;
+  lastRun[tag] = { running: true };
+  paint();
+  try {
+    lastRun[tag] = await run(key, code, samplesOnly);
+    const r = lastRun[tag];
+    if (mode === 'practice' && !r.compileError && r.passed === r.total) {
+      passed.add(key);
+      store.set('passed', [...passed]);
+      renderList();
+    }
+  } catch (e) {
+    lastRun[tag] = { error: offline(e) };
+  }
+  paint();
+}
+
+function saveCode(value) {
+  if (mode === 'exam') { exam.codes[current] = value; saveExam(); renderList(); }
+  else { drafts[current] = value; store.set('drafts', drafts); }
+}
+
+// Buttons that throw work away need a second click within 3 seconds.
+function confirmed(button) {
+  if (button.dataset.armed) return true;
+  const label = button.textContent;
+  button.dataset.armed = '1';
+  button.textContent = 'Bấm lần nữa để xác nhận';
+  setTimeout(() => { delete button.dataset.armed; button.textContent = label; }, 3000);
+  return false;
+}
+
+$('#tabPractice').onclick = () => { mode = 'practice'; current = 'p1'; render(); };
+$('#tabExam').onclick = () => {
+  mode = 'exam';
+  current = !exam ? null : exam.submitted ? 'summary' : exam.keys[0];
+  render();
+};
+$('#submit').onclick = (e) => { if (confirmed(e.target)) submitExam(); };
+
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('[data-key]');
+  if (link) { current = link.dataset.key; render(); return; }
+  const button = e.target.closest('#view button');
+  if (!button) return;
+  const tag = `${mode}:${current}`;
+  if (button.id === 'start') startExam();
+  else if (button.id === 'run') runCurrent();
+  else if (button.id === 'answer') {
+    if (revealed.has(tag)) revealed.delete(tag); else revealed.add(tag);
+    renderView();
+  } else if (button.id === 'reset' && confirmed(button)) {
+    saveCode(item(current).starter);
+    delete lastRun[tag];
+    renderView();
+  } else if (button.id === 'again' && confirmed(button)) {
+    exam = null;
+    current = null;
+    saveExam();
+    render();
+  }
+});
+
+document.addEventListener('input', (e) => { if (e.target.id === 'code') saveCode(e.target.value); });
+
+document.addEventListener('change', (e) => {
+  if (e.target.name !== 'opt') return;
+  const picked = +e.target.value;
+  if (mode === 'exam') {
+    exam.answers[current] = picked;
+    saveExam();
+    renderList();
+  } else {
+    lastRun[`practice:${current}`] = picked;
+    if (picked === item(current).answer) { passed.add(current); store.set('passed', [...passed]); }
+    render();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  const area = e.target;
+  if (area.id !== 'code') return;
+  const insert = (text) => { e.preventDefault(); document.execCommand('insertText', false, text); };
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runCurrent(); }
+  else if (e.key === 'Tab') insert('    ');
+  else if (e.key === 'Enter') {
+    const before = area.value.slice(0, area.selectionStart);
+    const line = before.slice(before.lastIndexOf('\n') + 1);
+    insert('\n' + line.match(/^\s*/)[0] + (line.trimEnd().endsWith('{') ? '    ' : ''));
+  }
+});
+
+// Opened as a plain file (or the server stopped): explain, and jump to the app once it is up.
+function showOffline() {
+  const app = 'http://127.0.0.1:4567';
+  document.body.innerHTML = `<div style="max-width:560px;margin:12vh auto;padding:0 20px">
+    <h2>Chưa kết nối được máy chấm</h2>
+    <p>App cần server chạy trên máy bạn, nên không mở trực tiếp file index.html được.</p>
+    <ol>
+      <li>Bấm đúp <b>start.bat</b> trong thư mục project.</li>
+      <li>Đợi cửa sổ đen hiện dòng "Đang chạy tại ${app}" và để nó mở.</li>
+      <li>Trang này tự chuyển sang app, hoặc bạn vào thẳng <b>${app}</b>.</li>
+    </ol>
+    <p style="color:#94a3b8">Cửa sổ đen báo lỗi thì kiểm tra máy đã cài Node.js và JDK 21 trở lên chưa.</p></div>`;
+  const retry = () => fetch(app + '/problems.json', { mode: 'no-cors' })
+    .then(() => location.replace(app), () => setTimeout(retry, 2000));
+  retry();
+}
+
+function start(loaded) {
+  data = loaded;
+  if (examRunning()) { mode = 'exam'; current = exam.keys[0]; }
+  render();
+  setInterval(tick, 1000);
+}
+
+if (location.protocol === 'file:') showOffline();
+else fetch('/problems.json').then((r) => r.json()).then(start, showOffline);
+</script>
+</body>
+</html>

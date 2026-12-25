@@ -1,0 +1,1456 @@
+{
+ "forms": [
+  {
+   "id": 1,
+   "name": "Số học"
+  },
+  {
+   "id": 2,
+   "name": "Mảng 1 chiều"
+  },
+  {
+   "id": 3,
+   "name": "Chuỗi"
+  },
+  {
+   "id": 4,
+   "name": "HashMap / HashSet"
+  },
+  {
+   "id": 5,
+   "name": "Sắp xếp"
+  },
+  {
+   "id": 6,
+   "name": "Tìm kiếm"
+  },
+  {
+   "id": 7,
+   "name": "Hai con trỏ / cửa sổ trượt"
+  },
+  {
+   "id": 8,
+   "name": "Stack / Linked list"
+  },
+  {
+   "id": 9,
+   "name": "Đệ quy / quay lui"
+  },
+  {
+   "id": 10,
+   "name": "Quy hoạch động cơ bản"
+  },
+  {
+   "id": 11,
+   "name": "Mảng 2 chiều"
+  },
+  {
+   "id": 12,
+   "name": "In hình"
+  }
+ ],
+ "problems": [
+  {
+   "id": 1,
+   "form": 1,
+   "formName": "Số học",
+   "hint": "% 10 lấy chữ số cuối, / 10 bỏ chữ số cuối; kiểm tra ước chỉ cần chạy đến căn n.",
+   "title": "Số nguyên tố",
+   "statement": "Trả về true nếu n là số nguyên tố.",
+   "starter": "class Solution {\n    static boolean isPrime(int n) {\n        // Viết code ở đây\n        return false;\n    }\n}\n",
+   "solution": "class Solution {\n    static boolean isPrime(int n) {\n        if (n < 2) return false;\n        if (n % 2 == 0) return n == 2;\n        for (int i = 3; (long) i * i <= n; i += 2)\n            if (n % i == 0) return false;\n        return true;\n    }\n}\n",
+   "explain": "Nếu n có ước thì luôn có một ước ≤ √n, nên chỉ cần thử đến √n. Loại số chẵn trước rồi chỉ thử ước lẻ, số lần thử giảm một nửa. Ép long ở i × i để không bị tràn số khi n gần Integer.MAX_VALUE. O(√n) thời gian, O(1) bộ nhớ. Cần kiểm tra rất nhiều số thì dùng sàng Eratosthenes.",
+   "samples": 2,
+   "examples": "n = 7  →  true\nn = 1  →  false",
+   "tests": [
+    {
+     "label": "n = 7",
+     "code": "return Solution.isPrime(7);",
+     "want": "true"
+    },
+    {
+     "label": "n = 1",
+     "code": "return Solution.isPrime(1);",
+     "want": "false"
+    },
+    {
+     "label": "n = 2",
+     "code": "return Solution.isPrime(2);",
+     "want": "true"
+    },
+    {
+     "label": "n = 9",
+     "code": "return Solution.isPrime(9);",
+     "want": "false"
+    },
+    {
+     "label": "n = 4",
+     "code": "return Solution.isPrime(4);",
+     "want": "false"
+    },
+    {
+     "label": "n = 1000003",
+     "code": "return Solution.isPrime(1000003);",
+     "want": "true"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "form": 1,
+   "formName": "Số học",
+   "hint": "% 10 lấy chữ số cuối, / 10 bỏ chữ số cuối; kiểm tra ước chỉ cần chạy đến căn n.",
+   "title": "ƯCLN và BCNN",
+   "statement": "Cho hai số nguyên dương a, b. Viết gcd trả về ước chung lớn nhất và lcm trả về bội chung nhỏ nhất.",
+   "starter": "class Solution {\n    static int gcd(int a, int b) {\n        // Viết code ở đây\n        return 0;\n    }\n\n    static long lcm(int a, int b) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static int gcd(int a, int b) {\n        return b == 0 ? a : gcd(b, a % b);\n    }\n\n    static long lcm(int a, int b) {\n        return (long) a / gcd(a, b) * b;\n    }\n}\n",
+   "explain": "Thuật toán Euclid: gcd(a, b) = gcd(b, a % b), dừng khi b = 0. BCNN = a / gcd × b: chia trước rồi mới nhân để số trung gian không bị tràn. O(log min(a, b)), nhanh hơn nhiều so với thử từng ước.",
+   "samples": 2,
+   "examples": "gcd(12, 18)  →  6\nlcm(12, 18)  →  36",
+   "tests": [
+    {
+     "label": "gcd(12, 18)",
+     "code": "return Solution.gcd(12, 18);",
+     "want": "6"
+    },
+    {
+     "label": "lcm(12, 18)",
+     "code": "return Solution.lcm(12, 18);",
+     "want": "36"
+    },
+    {
+     "label": "gcd(7, 13)",
+     "code": "return Solution.gcd(7, 13);",
+     "want": "1"
+    },
+    {
+     "label": "lcm(100000, 99999)",
+     "code": "return Solution.lcm(100000, 99999);",
+     "want": "9999900000"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "form": 1,
+   "formName": "Số học",
+   "hint": "% 10 lấy chữ số cuối, / 10 bỏ chữ số cuối; kiểm tra ước chỉ cần chạy đến căn n.",
+   "title": "Số đối xứng",
+   "statement": "Trả về true nếu x đọc xuôi và ngược giống nhau. Số âm không phải số đối xứng.",
+   "starter": "class Solution {\n    static boolean isPalindrome(int x) {\n        // Viết code ở đây\n        return false;\n    }\n}\n",
+   "solution": "class Solution {\n    static boolean isPalindrome(int x) {\n        if (x < 0) return false;\n        long r = 0;\n        for (int t = x; t > 0; t /= 10) r = r * 10 + t % 10;\n        return r == x;\n    }\n}\n",
+   "explain": "Lật ngược các chữ số (t % 10 lấy chữ số cuối, ghép vào r × 10) rồi so với số gốc. Số âm luôn sai vì có dấu trừ. r là long vì số lật của một int có thể vượt int. O(số chữ số) = O(log x), O(1) bộ nhớ, không cần đổi sang chuỗi.",
+   "samples": 2,
+   "examples": "x = 121  →  true\nx = -121  →  false",
+   "tests": [
+    {
+     "label": "x = 121",
+     "code": "return Solution.isPalindrome(121);",
+     "want": "true"
+    },
+    {
+     "label": "x = -121",
+     "code": "return Solution.isPalindrome(-121);",
+     "want": "false"
+    },
+    {
+     "label": "x = 10",
+     "code": "return Solution.isPalindrome(10);",
+     "want": "false"
+    },
+    {
+     "label": "x = 0",
+     "code": "return Solution.isPalindrome(0);",
+     "want": "true"
+    },
+    {
+     "label": "x = 1221",
+     "code": "return Solution.isPalindrome(1221);",
+     "want": "true"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "form": 1,
+   "formName": "Số học",
+   "hint": "% 10 lấy chữ số cuối, / 10 bỏ chữ số cuối; kiểm tra ước chỉ cần chạy đến căn n.",
+   "title": "Tổng các chữ số",
+   "statement": "Tính tổng các chữ số của n. Số âm thì tính trên các chữ số, bỏ dấu.",
+   "starter": "class Solution {\n    static int digitSum(int n) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static int digitSum(int n) {\n        int s = 0;\n        for (long t = Math.abs((long) n); t > 0; t /= 10) s += (int) (t % 10);\n        return s;\n    }\n}\n",
+   "explain": "% 10 lấy chữ số cuối, / 10 bỏ chữ số cuối, lặp đến khi hết. Đổi sang long trước khi lấy trị tuyệt đối vì Math.abs(Integer.MIN_VALUE) vẫn ra số âm. O(log n).",
+   "samples": 2,
+   "examples": "n = 9875  →  29\nn = -123  →  6",
+   "tests": [
+    {
+     "label": "n = 9875",
+     "code": "return Solution.digitSum(9875);",
+     "want": "29"
+    },
+    {
+     "label": "n = -123",
+     "code": "return Solution.digitSum(-123);",
+     "want": "6"
+    },
+    {
+     "label": "n = 0",
+     "code": "return Solution.digitSum(0);",
+     "want": "0"
+    },
+    {
+     "label": "n = 1000",
+     "code": "return Solution.digitSum(1000);",
+     "want": "1"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "form": 2,
+   "formName": "Mảng 1 chiều",
+   "hint": "Khởi tạo max bằng phần tử đầu (hoặc null), không bằng 0; k có thể lớn hơn độ dài mảng.",
+   "title": "Số lớn thứ hai",
+   "statement": "Tìm số lớn thứ hai, khác số lớn nhất. Không có thì trả về null.",
+   "starter": "class Solution {\n    static Integer secondLargest(int[] a) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static Integer secondLargest(int[] a) {\n        Integer first = null, second = null;\n        for (int x : a) {\n            if (first == null || x > first) {\n                second = first;\n                first = x;\n            } else if (x < first && (second == null || x > second)) {\n                second = x;\n            }\n        }\n        return second;\n    }\n}\n",
+   "explain": "Duyệt một lần, giữ số lớn nhất và lớn nhì. Gặp số lớn hơn max thì max cũ lùi xuống làm lớn nhì. Số bằng max bị bỏ qua (điều kiện x < first) nên kết quả luôn khác số lớn nhất. Dùng null thay cho 0 để đúng cả khi mảng toàn số âm. O(n), O(1); sắp xếp rồi lấy thì mất O(n log n).",
+   "samples": 2,
+   "examples": "a = [5,1,9,9,3]  →  5\na = [2,2]  →  null",
+   "tests": [
+    {
+     "label": "a = [5,1,9,9,3]",
+     "code": "return Solution.secondLargest(new int[]{5,1,9,9,3});",
+     "want": "5"
+    },
+    {
+     "label": "a = [2,2]",
+     "code": "return Solution.secondLargest(new int[]{2,2});",
+     "want": "null"
+    },
+    {
+     "label": "a = [1,2]",
+     "code": "return Solution.secondLargest(new int[]{1,2});",
+     "want": "1"
+    },
+    {
+     "label": "a = [-5,-2,-9]",
+     "code": "return Solution.secondLargest(new int[]{-5,-2,-9});",
+     "want": "-5"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "form": 2,
+   "formName": "Mảng 1 chiều",
+   "hint": "Khởi tạo max bằng phần tử đầu (hoặc null), không bằng 0; k có thể lớn hơn độ dài mảng.",
+   "title": "Xoay trái mảng",
+   "statement": "Xoay trái mảng a đi k bước, không dùng mảng phụ (sửa trực tiếp trên mảng a). k có thể lớn hơn độ dài mảng.",
+   "starter": "class Solution {\n    static void rotateLeft(int[] a, int k) {\n        // Viết code ở đây\n    }\n}\n",
+   "solution": "class Solution {\n    static void reverse(int[] a, int i, int j) {\n        while (i < j) {\n            int t = a[i];\n            a[i++] = a[j];\n            a[j--] = t;\n        }\n    }\n\n    static void rotateLeft(int[] a, int k) {\n        if (a.length == 0) return;\n        k %= a.length;\n        reverse(a, 0, k - 1);\n        reverse(a, k, a.length - 1);\n        reverse(a, 0, a.length - 1);\n    }\n}\n",
+   "explain": "Đảo k phần tử đầu, đảo phần còn lại, rồi đảo cả mảng: [1,2|3,4,5] → [2,1|5,4,3] → [3,4,5,1,2]. k %= n vì xoay n bước là về chỗ cũ. O(n) thời gian, O(1) bộ nhớ; xoay từng bước một lần k lượt sẽ mất O(n·k).",
+   "samples": 2,
+   "examples": "a = [1,2,3,4,5], k = 2  →  [3, 4, 5, 1, 2]\na = [1,2,3], k = 7  →  [2, 3, 1]",
+   "tests": [
+    {
+     "label": "a = [1,2,3,4,5], k = 2",
+     "code": "int[] a = new int[]{1,2,3,4,5}; Solution.rotateLeft(a, 2); return a;",
+     "want": "[3, 4, 5, 1, 2]"
+    },
+    {
+     "label": "a = [1,2,3], k = 7",
+     "code": "int[] a = new int[]{1,2,3}; Solution.rotateLeft(a, 7); return a;",
+     "want": "[2, 3, 1]"
+    },
+    {
+     "label": "a = [1,2,3], k = 3",
+     "code": "int[] a = new int[]{1,2,3}; Solution.rotateLeft(a, 3); return a;",
+     "want": "[1, 2, 3]"
+    },
+    {
+     "label": "a = [], k = 1",
+     "code": "int[] a = new int[0]; Solution.rotateLeft(a, 1); return a;",
+     "want": "[]"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "form": 2,
+   "formName": "Mảng 1 chiều",
+   "hint": "Khởi tạo max bằng phần tử đầu (hoặc null), không bằng 0; k có thể lớn hơn độ dài mảng.",
+   "title": "Gộp hai mảng đã sắp xếp",
+   "statement": "a và b đã tăng dần. Trả về một mảng tăng dần chứa mọi phần tử của cả hai.",
+   "starter": "class Solution {\n    static int[] merge(int[] a, int[] b) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static int[] merge(int[] a, int[] b) {\n        int[] r = new int[a.length + b.length];\n        int i = 0, j = 0, k = 0;\n        while (i < a.length && j < b.length)\n            r[k++] = a[i] <= b[j] ? a[i++] : b[j++];\n        while (i < a.length) r[k++] = a[i++];\n        while (j < b.length) r[k++] = b[j++];\n        return r;\n    }\n}\n",
+   "explain": "Hai con trỏ ở đầu hai mảng, mỗi bước lấy số nhỏ hơn; hết một mảng thì chép nốt mảng kia. O(n + m), tối ưu vì phải ghi đủ n + m phần tử. Ghép rồi sắp xếp lại thì mất O((n + m) log(n + m)).",
+   "samples": 2,
+   "examples": "a = [1,4,6], b = [2,3,7]  →  [1, 2, 3, 4, 6, 7]\na = [5], b = [1,2]  →  [1, 2, 5]",
+   "tests": [
+    {
+     "label": "a = [1,4,6], b = [2,3,7]",
+     "code": "return Solution.merge(new int[]{1,4,6}, new int[]{2,3,7});",
+     "want": "[1, 2, 3, 4, 6, 7]"
+    },
+    {
+     "label": "a = [5], b = [1,2]",
+     "code": "return Solution.merge(new int[]{5}, new int[]{1,2});",
+     "want": "[1, 2, 5]"
+    },
+    {
+     "label": "a = [], b = [1,2]",
+     "code": "return Solution.merge(new int[0], new int[]{1,2});",
+     "want": "[1, 2]"
+    },
+    {
+     "label": "a = [1,1], b = [1]",
+     "code": "return Solution.merge(new int[]{1,1}, new int[]{1});",
+     "want": "[1, 1, 1]"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "form": 2,
+   "formName": "Mảng 1 chiều",
+   "hint": "Khởi tạo max bằng phần tử đầu (hoặc null), không bằng 0; k có thể lớn hơn độ dài mảng.",
+   "title": "Xóa phần tử trùng",
+   "statement": "Trả về danh sách các giá trị khác nhau, giữ thứ tự xuất hiện đầu tiên.",
+   "starter": "class Solution {\n    static List<Integer> unique(int[] a) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static List<Integer> unique(int[] a) {\n        Set<Integer> set = new LinkedHashSet<>();\n        for (int x : a) set.add(x);\n        return new ArrayList<>(set);\n    }\n}\n",
+   "explain": "LinkedHashSet vừa bỏ phần tử trùng vừa giữ thứ tự thêm vào, mỗi lần thêm O(1) trung bình. O(n); dùng list.contains để kiểm tra trùng sẽ thành O(n²).",
+   "samples": 2,
+   "examples": "a = [3,1,3,2,1]  →  [3, 1, 2]\na = [7,7,7]  →  [7]",
+   "tests": [
+    {
+     "label": "a = [3,1,3,2,1]",
+     "code": "return Solution.unique(new int[]{3,1,3,2,1});",
+     "want": "[3, 1, 2]"
+    },
+    {
+     "label": "a = [7,7,7]",
+     "code": "return Solution.unique(new int[]{7,7,7});",
+     "want": "[7]"
+    },
+    {
+     "label": "a = []",
+     "code": "return Solution.unique(new int[0]);",
+     "want": "[]"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "form": 3,
+   "formName": "Chuỗi",
+   "hint": "Nối chuỗi trong vòng lặp dùng StringBuilder; so sánh chuỗi bằng equals.",
+   "title": "Đảo thứ tự từ",
+   "statement": "Đảo thứ tự các từ trong câu, bỏ khoảng trắng thừa.",
+   "starter": "class Solution {\n    static String reverseWords(String s) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static String reverseWords(String s) {\n        String[] w = s.trim().split(\"\\\\s+\");\n        StringBuilder sb = new StringBuilder();\n        for (int i = w.length - 1; i >= 0; i--) {\n            sb.append(w[i]);\n            if (i > 0) sb.append(' ');\n        }\n        return sb.toString();\n    }\n}\n",
+   "explain": "trim() bỏ khoảng trắng hai đầu, split(\"\\\\s+\") tách theo một hay nhiều khoảng trắng, rồi ghép ngược bằng StringBuilder. Không nối String bằng + trong vòng lặp vì mỗi lần nối tạo chuỗi mới, thành O(n²). O(n).",
+   "samples": 2,
+   "examples": "s = \"  toi  la  dev \"  →  dev la toi\ns = \"a b\"  →  b a",
+   "tests": [
+    {
+     "label": "s = \"  toi  la  dev \"",
+     "code": "return Solution.reverseWords(\"  toi  la  dev \");",
+     "want": "dev la toi"
+    },
+    {
+     "label": "s = \"a b\"",
+     "code": "return Solution.reverseWords(\"a b\");",
+     "want": "b a"
+    },
+    {
+     "label": "s = \"hello\"",
+     "code": "return Solution.reverseWords(\"hello\");",
+     "want": "hello"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "form": 3,
+   "formName": "Chuỗi",
+   "hint": "Nối chuỗi trong vòng lặp dùng StringBuilder; so sánh chuỗi bằng equals.",
+   "title": "Chuỗi đối xứng",
+   "statement": "Kiểm tra chuỗi đối xứng, chỉ xét chữ và số, không phân biệt hoa thường.",
+   "starter": "class Solution {\n    static boolean isPalindromeText(String s) {\n        // Viết code ở đây\n        return false;\n    }\n}\n",
+   "solution": "class Solution {\n    static boolean isPalindromeText(String s) {\n        int i = 0, j = s.length() - 1;\n        while (i < j) {\n            if (!Character.isLetterOrDigit(s.charAt(i))) i++;\n            else if (!Character.isLetterOrDigit(s.charAt(j))) j--;\n            else if (Character.toLowerCase(s.charAt(i++)) != Character.toLowerCase(s.charAt(j--)))\n                return false;\n        }\n        return true;\n    }\n}\n",
+   "explain": "Hai con trỏ đi từ hai đầu vào giữa, bỏ qua ký tự không phải chữ hoặc số, so sánh sau khi đổi về chữ thường. O(n) thời gian, O(1) bộ nhớ vì không tạo chuỗi đã lọc.",
+   "samples": 2,
+   "examples": "s = \"A man, a plan, a canal: Panama\"  →  true\ns = \"abca\"  →  false",
+   "tests": [
+    {
+     "label": "s = \"A man, a plan, a canal: Panama\"",
+     "code": "return Solution.isPalindromeText(\"A man, a plan, a canal: Panama\");",
+     "want": "true"
+    },
+    {
+     "label": "s = \"abca\"",
+     "code": "return Solution.isPalindromeText(\"abca\");",
+     "want": "false"
+    },
+    {
+     "label": "s = \"\"",
+     "code": "return Solution.isPalindromeText(\"\");",
+     "want": "true"
+    },
+    {
+     "label": "s = \".,\"",
+     "code": "return Solution.isPalindromeText(\".,\");",
+     "want": "true"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "form": 3,
+   "formName": "Chuỗi",
+   "hint": "Nối chuỗi trong vòng lặp dùng StringBuilder; so sánh chuỗi bằng equals.",
+   "title": "Đảo chữ (anagram)",
+   "statement": "Trả về true nếu b tạo được bằng cách sắp xếp lại các ký tự của a.",
+   "starter": "class Solution {\n    static boolean isAnagram(String a, String b) {\n        // Viết code ở đây\n        return false;\n    }\n}\n",
+   "solution": "class Solution {\n    static boolean isAnagram(String a, String b) {\n        if (a.length() != b.length()) return false;\n        Map<Character, Integer> count = new HashMap<>();\n        for (char c : a.toCharArray()) count.merge(c, 1, Integer::sum);\n        for (char c : b.toCharArray()) {\n            Integer left = count.get(c);\n            if (left == null || left == 0) return false;\n            count.put(c, left - 1);\n        }\n        return true;\n    }\n}\n",
+   "explain": "Khác độ dài thì sai ngay. Đếm từng ký tự của a, rồi trừ dần theo b; gặp ký tự đã hết lượt là sai. Hai chuỗi dài bằng nhau nên không lần nào bị âm nghĩa là khớp hoàn toàn. O(n), tốt hơn cách sắp xếp hai chuỗi O(n log n). Nếu đề chỉ có chữ thường a–z thì thay HashMap bằng int[26], cùng O(n) nhưng nhanh hơn.",
+   "samples": 2,
+   "examples": "a = \"listen\", b = \"silent\"  →  true\na = \"aab\", b = \"abb\"  →  false",
+   "tests": [
+    {
+     "label": "a = \"listen\", b = \"silent\"",
+     "code": "return Solution.isAnagram(\"listen\", \"silent\");",
+     "want": "true"
+    },
+    {
+     "label": "a = \"aab\", b = \"abb\"",
+     "code": "return Solution.isAnagram(\"aab\", \"abb\");",
+     "want": "false"
+    },
+    {
+     "label": "a = \"a\", b = \"ab\"",
+     "code": "return Solution.isAnagram(\"a\", \"ab\");",
+     "want": "false"
+    },
+    {
+     "label": "a = \"abc\", b = \"cba\"",
+     "code": "return Solution.isAnagram(\"abc\", \"cba\");",
+     "want": "true"
+    },
+    {
+     "label": "a = \"\", b = \"\"",
+     "code": "return Solution.isAnagram(\"\", \"\");",
+     "want": "true"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "form": 3,
+   "formName": "Chuỗi",
+   "hint": "Nối chuỗi trong vòng lặp dùng StringBuilder; so sánh chuỗi bằng equals.",
+   "title": "Nén chuỗi",
+   "statement": "Thay mỗi đoạn ký tự giống nhau liên tiếp bằng ký tự kèm số lần lặp.",
+   "starter": "class Solution {\n    static String compress(String s) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static String compress(String s) {\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < s.length(); ) {\n            int j = i;\n            while (j < s.length() && s.charAt(j) == s.charAt(i)) j++;\n            sb.append(s.charAt(i)).append(j - i);\n            i = j;\n        }\n        return sb.toString();\n    }\n}\n",
+   "explain": "Từ vị trí i, đẩy j tới hết đoạn ký tự giống nhau, ghi ký tự và độ dài j - i, rồi nhảy i = j. Hai vòng lồng nhau nhưng mỗi ký tự chỉ được xem một lần nên vẫn O(n).",
+   "samples": 2,
+   "examples": "s = \"aaabccd\"  →  a3b1c2d1\ns = \"abc\"  →  a1b1c1",
+   "tests": [
+    {
+     "label": "s = \"aaabccd\"",
+     "code": "return Solution.compress(\"aaabccd\");",
+     "want": "a3b1c2d1"
+    },
+    {
+     "label": "s = \"abc\"",
+     "code": "return Solution.compress(\"abc\");",
+     "want": "a1b1c1"
+    },
+    {
+     "label": "s = \"\"",
+     "code": "return Solution.compress(\"\");",
+     "want": ""
+    },
+    {
+     "label": "s = \"zzzzzzzzzzzz\"",
+     "code": "return Solution.compress(\"zzzzzzzzzzzz\");",
+     "want": "z12"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "form": 4,
+   "formName": "HashMap / HashSet",
+   "hint": "Thấy \"đếm\", \"trùng\", \"đã gặp chưa\", \"tìm cặp\" thì nghĩ đến Map/Set.",
+   "title": "Ký tự đầu tiên không lặp",
+   "statement": "Trả về ký tự đầu tiên chỉ xuất hiện một lần. Không có thì trả về '_'.",
+   "starter": "class Solution {\n    static char firstUnique(String s) {\n        // Viết code ở đây\n        return '_';\n    }\n}\n",
+   "solution": "class Solution {\n    static char firstUnique(String s) {\n        Map<Character, Integer> count = new LinkedHashMap<>();\n        for (char c : s.toCharArray()) count.merge(c, 1, Integer::sum);\n        for (var e : count.entrySet())\n            if (e.getValue() == 1) return e.getKey();\n        return '_';\n    }\n}\n",
+   "explain": "Lượt 1 đếm số lần xuất hiện; LinkedHashMap giữ thứ tự gặp đầu tiên. Lượt 2 trả về ký tự đầu tiên có đếm bằng 1. O(n); với mỗi ký tự lại đếm trong cả chuỗi thì mất O(n²).",
+   "samples": 2,
+   "examples": "s = \"swiss\"  →  w\ns = \"aabb\"  →  _",
+   "tests": [
+    {
+     "label": "s = \"swiss\"",
+     "code": "return Solution.firstUnique(\"swiss\");",
+     "want": "w"
+    },
+    {
+     "label": "s = \"aabb\"",
+     "code": "return Solution.firstUnique(\"aabb\");",
+     "want": "_"
+    },
+    {
+     "label": "s = \"z\"",
+     "code": "return Solution.firstUnique(\"z\");",
+     "want": "z"
+    },
+    {
+     "label": "s = \"aabbc\"",
+     "code": "return Solution.firstUnique(\"aabbc\");",
+     "want": "c"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "form": 4,
+   "formName": "HashMap / HashSet",
+   "hint": "Thấy \"đếm\", \"trùng\", \"đã gặp chưa\", \"tìm cặp\" thì nghĩ đến Map/Set.",
+   "title": "Two Sum",
+   "statement": "Trả về chỉ số hai phần tử có tổng bằng target (chỉ số nhỏ trước). Không có thì trả mảng rỗng.",
+   "starter": "class Solution {\n    static int[] twoSum(int[] a, int target) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static int[] twoSum(int[] a, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < a.length; i++) {\n            Integer j = seen.get(target - a[i]);\n            if (j != null) return new int[]{j, i};\n            seen.put(a[i], i);\n        }\n        return new int[0];\n    }\n}\n",
+   "explain": "Duyệt một lần, map lưu giá trị → chỉ số đã gặp. Tại a[i], nếu số còn thiếu target - a[i] đã có trong map thì xong. Kiểm tra trước rồi mới thêm a[i], nên một phần tử không tự cộng với chính nó. O(n) thời gian, O(n) bộ nhớ; hai vòng lặp thử mọi cặp là O(n²).",
+   "samples": 2,
+   "examples": "a = [2,7,11,15], target = 9  →  [0, 1]\na = [3,2,4], target = 6  →  [1, 2]",
+   "tests": [
+    {
+     "label": "a = [2,7,11,15], target = 9",
+     "code": "return Solution.twoSum(new int[]{2,7,11,15}, 9);",
+     "want": "[0, 1]"
+    },
+    {
+     "label": "a = [3,2,4], target = 6",
+     "code": "return Solution.twoSum(new int[]{3,2,4}, 6);",
+     "want": "[1, 2]"
+    },
+    {
+     "label": "a = [3,3], target = 6",
+     "code": "return Solution.twoSum(new int[]{3,3}, 6);",
+     "want": "[0, 1]"
+    },
+    {
+     "label": "a = [1,2], target = 10",
+     "code": "return Solution.twoSum(new int[]{1,2}, 10);",
+     "want": "[]"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "form": 4,
+   "formName": "HashMap / HashSet",
+   "hint": "Thấy \"đếm\", \"trùng\", \"đã gặp chưa\", \"tìm cặp\" thì nghĩ đến Map/Set.",
+   "title": "Phần tử xuất hiện nhiều nhất",
+   "statement": "Trả về giá trị xuất hiện nhiều lần nhất (đề đảm bảo chỉ có một).",
+   "starter": "class Solution {\n    static int mostFrequent(int[] a) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static int mostFrequent(int[] a) {\n        Map<Integer, Integer> count = new HashMap<>();\n        int best = a[0], max = 0;\n        for (int x : a) {\n            int c = count.merge(x, 1, Integer::sum);\n            if (c > max) {\n                max = c;\n                best = x;\n            }\n        }\n        return best;\n    }\n}\n",
+   "explain": "Đếm bằng HashMap và cập nhật số nhiều nhất ngay lúc đếm, nên chỉ cần một vòng lặp. merge trả về giá trị mới sau khi cộng. O(n).",
+   "samples": 2,
+   "examples": "a = [1,3,2,3,1,3]  →  3\na = [5]  →  5",
+   "tests": [
+    {
+     "label": "a = [1,3,2,3,1,3]",
+     "code": "return Solution.mostFrequent(new int[]{1,3,2,3,1,3});",
+     "want": "3"
+    },
+    {
+     "label": "a = [5]",
+     "code": "return Solution.mostFrequent(new int[]{5});",
+     "want": "5"
+    },
+    {
+     "label": "a = [-1,-1,2]",
+     "code": "return Solution.mostFrequent(new int[]{-1,-1,2});",
+     "want": "-1"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "form": 5,
+   "formName": "Sắp xếp",
+   "hint": "Biết tự viết một thuật toán đơn giản, và biết dùng Arrays.sort, Comparator.",
+   "title": "Tự viết bubble sort",
+   "statement": "Sắp xếp mảng tăng dần ngay trên mảng, không dùng Arrays.sort.",
+   "starter": "class Solution {\n    static void bubbleSort(int[] a) {\n        // Viết code ở đây\n    }\n}\n",
+   "solution": "class Solution {\n    static void bubbleSort(int[] a) {\n        for (int i = 0; i < a.length - 1; i++) {\n            boolean swapped = false;\n            for (int j = 0; j < a.length - 1 - i; j++)\n                if (a[j] > a[j + 1]) {\n                    int t = a[j];\n                    a[j] = a[j + 1];\n                    a[j + 1] = t;\n                    swapped = true;\n                }\n            if (!swapped) break;\n        }\n    }\n}\n",
+   "explain": "Mỗi lượt đổi chỗ các cặp kề nhau bị ngược, số lớn nhất \"nổi\" về cuối, nên lượt sau bớt một phần tử (- i). Lượt nào không đổi chỗ thì mảng đã xong, dừng sớm. O(n²) trường hợp xấu, O(n) khi mảng đã sắp xếp; bubble sort không thể nhanh hơn. Nếu đề chỉ bảo tự viết hàm sắp xếp (không bắt bubble sort) thì viết merge sort bên dưới; được dùng thư viện thì gọi Arrays.sort.",
+   "samples": 2,
+   "examples": "a = [5,2,8,1]  →  [1, 2, 5, 8]\na = [3,3,1]  →  [1, 3, 3]",
+   "tests": [
+    {
+     "label": "a = [5,2,8,1]",
+     "code": "int[] a = new int[]{5,2,8,1}; Solution.bubbleSort(a); return a;",
+     "want": "[1, 2, 5, 8]"
+    },
+    {
+     "label": "a = [3,3,1]",
+     "code": "int[] a = new int[]{3,3,1}; Solution.bubbleSort(a); return a;",
+     "want": "[1, 3, 3]"
+    },
+    {
+     "label": "a = [-1,-5,0]",
+     "code": "int[] a = new int[]{-1,-5,0}; Solution.bubbleSort(a); return a;",
+     "want": "[-5, -1, 0]"
+    },
+    {
+     "label": "a = []",
+     "code": "int[] a = new int[0]; Solution.bubbleSort(a); return a;",
+     "want": "[]"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "form": 5,
+   "formName": "Sắp xếp",
+   "hint": "Biết tự viết một thuật toán đơn giản, và biết dùng Arrays.sort, Comparator.",
+   "title": "Sắp xếp sinh viên",
+   "statement": "Sắp xếp danh sách: điểm giảm dần, bằng điểm thì tên tăng dần.",
+   "starter": "class Solution {\n    record Student(String name, double score) {}\n\n    static void sortStudents(List<Student> list) {\n        // Viết code ở đây\n    }\n}\n",
+   "solution": "class Solution {\n    record Student(String name, double score) {}\n\n    static void sortStudents(List<Student> list) {\n        list.sort(Comparator.comparingDouble(Student::score).reversed()\n                            .thenComparing(Student::name));\n    }\n}\n",
+   "explain": "Comparator xếp theo điểm, reversed() để giảm dần, thenComparing so tên khi bằng điểm. List.sort dùng TimSort, O(n log n), mức tối ưu của sắp xếp bằng so sánh.",
+   "samples": 2,
+   "examples": "Binh 8, An 8, Chi 9  →  [Chi, An, Binh]\nDuc 5, Anh 10, Ba 10  →  [Anh, Ba, Duc]",
+   "tests": [
+    {
+     "label": "Binh 8, An 8, Chi 9",
+     "code": "List<Solution.Student> s = new ArrayList<>(); s.add(new Solution.Student(\"Binh\", 8)); s.add(new Solution.Student(\"An\", 8)); s.add(new Solution.Student(\"Chi\", 9)); Solution.sortStudents(s); return s.stream().map(Solution.Student::name).toList();",
+     "want": "[Chi, An, Binh]"
+    },
+    {
+     "label": "Duc 5, Anh 10, Ba 10",
+     "code": "List<Solution.Student> s = new ArrayList<>(); s.add(new Solution.Student(\"Duc\", 5)); s.add(new Solution.Student(\"Anh\", 10)); s.add(new Solution.Student(\"Ba\", 10)); Solution.sortStudents(s); return s.stream().map(Solution.Student::name).toList();",
+     "want": "[Anh, Ba, Duc]"
+    },
+    {
+     "label": "Em 7",
+     "code": "List<Solution.Student> s = new ArrayList<>(); s.add(new Solution.Student(\"Em\", 7)); Solution.sortStudents(s); return s.stream().map(Solution.Student::name).toList();",
+     "want": "[Em]"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "form": 5,
+   "formName": "Sắp xếp",
+   "hint": "Biết tự viết một thuật toán đơn giản, và biết dùng Arrays.sort, Comparator.",
+   "title": "Lọc và sắp xếp số đối xứng",
+   "statement": "Lọc các số đối xứng trong mảng rồi trả về theo thứ tự tăng dần.",
+   "starter": "class Solution {\n    static int[] sortedPalindromes(int[] a) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static boolean isPalindrome(int x) {\n        if (x < 0) return false;\n        long r = 0;\n        for (int t = x; t > 0; t /= 10) r = r * 10 + t % 10;\n        return r == x;\n    }\n\n    static int[] sortedPalindromes(int[] a) {\n        return Arrays.stream(a).filter(x -> isPalindrome(x)).sorted().toArray();\n    }\n}\n",
+   "explain": "Lọc trước rồi mới sắp xếp, để chỉ phải sắp xếp k số còn lại. Kiểm tra mỗi số mất O(số chữ số) (xem bài Số đối xứng), sắp xếp mất O(k log k).",
+   "samples": 2,
+   "examples": "a = [121,10,7,1331,45,22]  →  [7, 22, 121, 1331]\na = [-11,11]  →  [11]",
+   "tests": [
+    {
+     "label": "a = [121,10,7,1331,45,22]",
+     "code": "return Solution.sortedPalindromes(new int[]{121,10,7,1331,45,22});",
+     "want": "[7, 22, 121, 1331]"
+    },
+    {
+     "label": "a = [-11,11]",
+     "code": "return Solution.sortedPalindromes(new int[]{-11,11});",
+     "want": "[11]"
+    },
+    {
+     "label": "a = [10,20]",
+     "code": "return Solution.sortedPalindromes(new int[]{10,20});",
+     "want": "[]"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "form": 6,
+   "formName": "Tìm kiếm",
+   "hint": "Mảng đã sắp xếp thì dùng tìm kiếm nhị phân, O(log n).",
+   "title": "Tìm kiếm nhị phân",
+   "statement": "Mảng a tăng dần. Trả về chỉ số của x, không có thì -1.",
+   "starter": "class Solution {\n    static int binarySearch(int[] a, int x) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static int binarySearch(int[] a, int x) {\n        int lo = 0, hi = a.length - 1;\n        while (lo <= hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] == x) return mid;\n            if (a[mid] < x) lo = mid + 1;\n            else hi = mid - 1;\n        }\n        return -1;\n    }\n}\n",
+   "explain": "So x với phần tử giữa rồi bỏ nửa không thể chứa x. Viết lo + (hi - lo) / 2 thay cho (lo + hi) / 2 để không tràn số khi mảng rất lớn. O(log n), chỉ dùng được khi mảng đã sắp xếp; duyệt tuần tự là O(n).",
+   "samples": 2,
+   "examples": "a = [1,3,5,7,9], x = 7  →  3\na = [1,3,5,7,9], x = 4  →  -1",
+   "tests": [
+    {
+     "label": "a = [1,3,5,7,9], x = 7",
+     "code": "return Solution.binarySearch(new int[]{1,3,5,7,9}, 7);",
+     "want": "3"
+    },
+    {
+     "label": "a = [1,3,5,7,9], x = 4",
+     "code": "return Solution.binarySearch(new int[]{1,3,5,7,9}, 4);",
+     "want": "-1"
+    },
+    {
+     "label": "a = [1,3,5,7,9], x = 1",
+     "code": "return Solution.binarySearch(new int[]{1,3,5,7,9}, 1);",
+     "want": "0"
+    },
+    {
+     "label": "a = [1,3,5,7,9], x = 9",
+     "code": "return Solution.binarySearch(new int[]{1,3,5,7,9}, 9);",
+     "want": "4"
+    },
+    {
+     "label": "a = [], x = 1",
+     "code": "return Solution.binarySearch(new int[0], 1);",
+     "want": "-1"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "form": 6,
+   "formName": "Tìm kiếm",
+   "hint": "Mảng đã sắp xếp thì dùng tìm kiếm nhị phân, O(log n).",
+   "title": "Vị trí xuất hiện đầu tiên",
+   "statement": "Mảng a tăng dần, có thể trùng. Trả về chỉ số đầu tiên của x, không có thì -1.",
+   "starter": "class Solution {\n    static int firstIndex(int[] a, int x) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static int firstIndex(int[] a, int x) {\n        int lo = 0, hi = a.length - 1, found = -1;\n        while (lo <= hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] >= x) {\n                if (a[mid] == x) found = mid;\n                hi = mid - 1;\n            } else {\n                lo = mid + 1;\n            }\n        }\n        return found;\n    }\n}\n",
+   "explain": "Tìm nhị phân nhưng gặp x rồi vẫn ghi lại và tìm tiếp nửa trái, vì có thể còn x đứng trước. O(log n) kể cả khi x lặp rất nhiều lần; tìm thấy rồi lùi dần sang trái thì có thể thành O(n).",
+   "samples": 2,
+   "examples": "a = [1,2,2,2,3], x = 2  →  1\na = [1,2,3], x = 5  →  -1",
+   "tests": [
+    {
+     "label": "a = [1,2,2,2,3], x = 2",
+     "code": "return Solution.firstIndex(new int[]{1,2,2,2,3}, 2);",
+     "want": "1"
+    },
+    {
+     "label": "a = [1,2,3], x = 5",
+     "code": "return Solution.firstIndex(new int[]{1,2,3}, 5);",
+     "want": "-1"
+    },
+    {
+     "label": "a = [2,2,2], x = 2",
+     "code": "return Solution.firstIndex(new int[]{2,2,2}, 2);",
+     "want": "0"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "form": 7,
+   "formName": "Hai con trỏ / cửa sổ trượt",
+   "hint": "Đoạn liên tiếp: cửa sổ trượt, thêm phần tử mới, bỏ phần tử cũ.",
+   "title": "Tổng lớn nhất của k phần tử liên tiếp",
+   "statement": "Trả về tổng lớn nhất của một đoạn đúng k phần tử liên tiếp (1 <= k <= độ dài).",
+   "starter": "class Solution {\n    static int maxWindowSum(int[] a, int k) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static int maxWindowSum(int[] a, int k) {\n        int sum = 0;\n        for (int i = 0; i < k; i++) sum += a[i];\n        int best = sum;\n        for (int i = k; i < a.length; i++) {\n            sum += a[i] - a[i - k];\n            best = Math.max(best, sum);\n        }\n        return best;\n    }\n}\n",
+   "explain": "Tính tổng k phần tử đầu, rồi trượt cửa sổ sang phải: cộng phần tử mới vào, trừ phần tử vừa rời khỏi. Mỗi bước O(1) nên tổng O(n), thay vì O(n·k) khi cộng lại từ đầu cho từng cửa sổ.",
+   "samples": 2,
+   "examples": "a = [2,1,5,1,3,2], k = 3  →  9\na = [4,-1,2], k = 1  →  4",
+   "tests": [
+    {
+     "label": "a = [2,1,5,1,3,2], k = 3",
+     "code": "return Solution.maxWindowSum(new int[]{2,1,5,1,3,2}, 3);",
+     "want": "9"
+    },
+    {
+     "label": "a = [4,-1,2], k = 1",
+     "code": "return Solution.maxWindowSum(new int[]{4,-1,2}, 1);",
+     "want": "4"
+    },
+    {
+     "label": "a = [-5,-2,-3], k = 2",
+     "code": "return Solution.maxWindowSum(new int[]{-5,-2,-3}, 2);",
+     "want": "-5"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "form": 7,
+   "formName": "Hai con trỏ / cửa sổ trượt",
+   "hint": "Đoạn liên tiếp: cửa sổ trượt, thêm phần tử mới, bỏ phần tử cũ.",
+   "title": "Chuỗi con không lặp dài nhất",
+   "statement": "Trả về độ dài đoạn ký tự liên tiếp dài nhất không có ký tự nào lặp.",
+   "starter": "class Solution {\n    static int longestUnique(String s) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static int longestUnique(String s) {\n        Map<Character, Integer> last = new HashMap<>();\n        int best = 0, start = 0;\n        for (int i = 0; i < s.length(); i++) {\n            Integer p = last.put(s.charAt(i), i);\n            if (p != null && p >= start) start = p + 1;\n            best = Math.max(best, i - start + 1);\n        }\n        return best;\n    }\n}\n",
+   "explain": "Cửa sổ [start, i] luôn không có ký tự lặp. Map lưu vị trí gần nhất của mỗi ký tự (put trả về vị trí cũ). Nếu ký tự đã xuất hiện trong cửa sổ thì dời start tới ngay sau vị trí đó. Điều kiện p >= start để start không bị kéo lùi (ví dụ \"abba\"). Mỗi ký tự xử lý một lần: O(n).",
+   "samples": 2,
+   "examples": "s = \"abcabcbb\"  →  3\ns = \"abba\"  →  2",
+   "tests": [
+    {
+     "label": "s = \"abcabcbb\"",
+     "code": "return Solution.longestUnique(\"abcabcbb\");",
+     "want": "3"
+    },
+    {
+     "label": "s = \"abba\"",
+     "code": "return Solution.longestUnique(\"abba\");",
+     "want": "2"
+    },
+    {
+     "label": "s = \"\"",
+     "code": "return Solution.longestUnique(\"\");",
+     "want": "0"
+    },
+    {
+     "label": "s = \"bbbb\"",
+     "code": "return Solution.longestUnique(\"bbbb\");",
+     "want": "1"
+    },
+    {
+     "label": "s = \"pwwkew\"",
+     "code": "return Solution.longestUnique(\"pwwkew\");",
+     "want": "3"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "form": 8,
+   "formName": "Stack / Linked list",
+   "hint": "Mở sau đóng trước là stack; đảo linked list cần giữ 3 con trỏ.",
+   "title": "Dãy ngoặc hợp lệ",
+   "statement": "Chuỗi chỉ gồm ()[]{}. Trả về true nếu các ngoặc đóng mở đúng thứ tự.",
+   "starter": "class Solution {\n    static boolean isValidBrackets(String s) {\n        // Viết code ở đây\n        return false;\n    }\n}\n",
+   "solution": "class Solution {\n    static boolean isValidBrackets(String s) {\n        Deque<Character> stack = new ArrayDeque<>();\n        for (char c : s.toCharArray()) {\n            if (c == '(') stack.push(')');\n            else if (c == '[') stack.push(']');\n            else if (c == '{') stack.push('}');\n            else if (stack.isEmpty() || stack.pop() != c) return false;\n        }\n        return stack.isEmpty();\n    }\n}\n",
+   "explain": "Gặp ngoặc mở thì đẩy ngoặc đóng tương ứng vào stack; gặp ngoặc đóng thì nó phải đúng bằng đỉnh stack (ngoặc mở sau cùng phải đóng trước). Hết chuỗi mà stack còn phần tử là thiếu ngoặc đóng. O(n). Dùng ArrayDeque thay cho lớp Stack cũ (chậm hơn vì có đồng bộ).",
+   "samples": 2,
+   "examples": "s = \"{[()]}\"  →  true\ns = \"([)]\"  →  false",
+   "tests": [
+    {
+     "label": "s = \"{[()]}\"",
+     "code": "return Solution.isValidBrackets(\"{[()]}\");",
+     "want": "true"
+    },
+    {
+     "label": "s = \"([)]\"",
+     "code": "return Solution.isValidBrackets(\"([)]\");",
+     "want": "false"
+    },
+    {
+     "label": "s = \"]\"",
+     "code": "return Solution.isValidBrackets(\"]\");",
+     "want": "false"
+    },
+    {
+     "label": "s = \"((\"",
+     "code": "return Solution.isValidBrackets(\"((\");",
+     "want": "false"
+    },
+    {
+     "label": "s = \"\"",
+     "code": "return Solution.isValidBrackets(\"\");",
+     "want": "true"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "form": 8,
+   "formName": "Stack / Linked list",
+   "hint": "Mở sau đóng trước là stack; đảo linked list cần giữ 3 con trỏ.",
+   "title": "Đảo linked list",
+   "statement": "Đảo ngược danh sách liên kết đơn và trả về nút đầu mới.",
+   "starter": "class Solution {\n    static class Node {\n        int val;\n        Node next;\n        Node(int val, Node next) { this.val = val; this.next = next; }\n    }\n\n    static Node reverseList(Node head) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static class Node {\n        int val;\n        Node next;\n        Node(int val, Node next) { this.val = val; this.next = next; }\n    }\n\n    static Node reverseList(Node head) {\n        Node prev = null;\n        while (head != null) {\n            Node next = head.next;\n            head.next = prev;\n            prev = head;\n            head = next;\n        }\n        return prev;\n    }\n}\n",
+   "explain": "Đi từ đầu danh sách, quay mũi tên next của từng nút về nút trước nó. Phải lưu next trước khi đổi, nếu không sẽ mất phần còn lại của danh sách. Khi xong, prev là đầu mới. O(n) thời gian, O(1) bộ nhớ.",
+   "samples": 2,
+   "examples": "1 → 2 → 3  →  [3, 2, 1]\n5  →  [5]",
+   "tests": [
+    {
+     "label": "1 → 2 → 3",
+     "code": "Solution.Node h = Solution.reverseList(new Solution.Node(1, new Solution.Node(2, new Solution.Node(3, null)))); List<Integer> v = new ArrayList<>(); for (; h != null && v.size() < 20; h = h.next) v.add(h.val); return v;",
+     "want": "[3, 2, 1]"
+    },
+    {
+     "label": "5",
+     "code": "Solution.Node h = Solution.reverseList(new Solution.Node(5, null)); List<Integer> v = new ArrayList<>(); for (; h != null && v.size() < 20; h = h.next) v.add(h.val); return v;",
+     "want": "[5]"
+    },
+    {
+     "label": "4 → 9",
+     "code": "Solution.Node h = Solution.reverseList(new Solution.Node(4, new Solution.Node(9, null))); List<Integer> v = new ArrayList<>(); for (; h != null && v.size() < 20; h = h.next) v.add(h.val); return v;",
+     "want": "[9, 4]"
+    },
+    {
+     "label": "null",
+     "code": "Solution.Node h = Solution.reverseList(null); List<Integer> v = new ArrayList<>(); for (; h != null && v.size() < 20; h = h.next) v.add(h.val); return v;",
+     "want": "[]"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "form": 9,
+   "formName": "Đệ quy / quay lui",
+   "hint": "Viết điều kiện dừng trước, rồi mới viết lời gọi đệ quy.",
+   "title": "Lũy thừa nhanh",
+   "statement": "Tính x mũ n với n >= 0.",
+   "starter": "class Solution {\n    static long power(long x, int n) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static long power(long x, int n) {\n        if (n == 0) return 1;\n        long half = power(x, n / 2);\n        if (n % 2 == 0) return half * half;\n        return half * half * x;\n    }\n}\n",
+   "explain": "Tính nửa lũy thừa rồi bình phương lên: n chẵn thì xⁿ = half², n lẻ thì xⁿ = half² · x (vì n / 2 làm tròn xuống). Ví dụ 2¹⁰ = (2⁵)², 2⁵ = (2²)² · 2, 2² = (2¹)², 2¹ = (2⁰)² · 2, 2⁰ = 1. Mỗi lần gọi n giảm một nửa nên chỉ O(log n) phép nhân thay vì n − 1 phép; O(log n) bộ nhớ stack. Phải lưu vào biến half: gọi power(x, n / 2) hai lần thì quay về O(n).",
+   "samples": 2,
+   "examples": "x = 2, n = 10  →  1024\nx = 3, n = 0  →  1",
+   "tests": [
+    {
+     "label": "x = 2, n = 10",
+     "code": "return Solution.power(2, 10);",
+     "want": "1024"
+    },
+    {
+     "label": "x = 3, n = 0",
+     "code": "return Solution.power(3, 0);",
+     "want": "1"
+    },
+    {
+     "label": "x = 5, n = 3",
+     "code": "return Solution.power(5, 3);",
+     "want": "125"
+    },
+    {
+     "label": "x = 2, n = 40",
+     "code": "return Solution.power(2, 40);",
+     "want": "1099511627776"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "form": 9,
+   "formName": "Đệ quy / quay lui",
+   "hint": "Viết điều kiện dừng trước, rồi mới viết lời gọi đệ quy.",
+   "title": "Mọi hoán vị của chuỗi",
+   "statement": "Trả về mọi hoán vị của s (các ký tự khác nhau). Thứ tự tùy ý.",
+   "starter": "class Solution {\n    static List<String> permutations(String s) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static List<String> permutations(String s) {\n        List<String> out = new ArrayList<>();\n        permute(s.toCharArray(), 0, out);\n        return out;\n    }\n\n    static void permute(char[] c, int start, List<String> out) {\n        if (start == c.length) {\n            out.add(new String(c));\n            return;\n        }\n        for (int i = start; i < c.length; i++) {\n            swap(c, start, i);\n            permute(c, start + 1, out);\n            swap(c, start, i);\n        }\n    }\n\n    static void swap(char[] c, int i, int j) {\n        char t = c[i];\n        c[i] = c[j];\n        c[j] = t;\n    }\n}\n",
+   "explain": "Lần lượt đưa từng ký tự lên vị trí start, hoán vị phần còn lại, rồi đổi trả lại để thử lựa chọn tiếp theo (quay lui). Làm trên cùng một mảng char[] nên không tạo chuỗi con ở mỗi bước. Có n! hoán vị, mỗi cái dài n, nên O(n·n!) là tối ưu: chỉ riêng việc tạo kết quả đã tốn chừng đó.",
+   "samples": 2,
+   "examples": "s = \"abc\"  →  [abc, acb, bac, bca, cab, cba]\ns = \"ab\"  →  [ab, ba]",
+   "tests": [
+    {
+     "label": "s = \"abc\"",
+     "code": "List<String> r = new ArrayList<>(Solution.permutations(\"abc\")); Collections.sort(r); return r;",
+     "want": "[abc, acb, bac, bca, cab, cba]"
+    },
+    {
+     "label": "s = \"ab\"",
+     "code": "List<String> r = new ArrayList<>(Solution.permutations(\"ab\")); Collections.sort(r); return r;",
+     "want": "[ab, ba]"
+    },
+    {
+     "label": "s = \"a\"",
+     "code": "List<String> r = new ArrayList<>(Solution.permutations(\"a\")); Collections.sort(r); return r;",
+     "want": "[a]"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "form": 10,
+   "formName": "Quy hoạch động cơ bản",
+   "hint": "Kết quả bước này tính từ kết quả các bước trước.",
+   "title": "Leo cầu thang",
+   "statement": "Mỗi lần bước 1 hoặc 2 bậc. Có bao nhiêu cách leo hết n bậc (n >= 1)?",
+   "starter": "class Solution {\n    static long climbStairs(int n) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static long climbStairs(int n) {\n        long a = 1, b = 1;\n        for (int i = 2; i <= n; i++) {\n            long c = a + b;\n            a = b;\n            b = c;\n        }\n        return b;\n    }\n}\n",
+   "explain": "Bước cuối lên bậc n xuất phát từ bậc n−1 hoặc n−2, nên f(n) = f(n−1) + f(n−2): chính là dãy Fibonacci. Chỉ cần giữ hai giá trị trước: O(n) thời gian, O(1) bộ nhớ. Đệ quy thẳng không lưu kết quả sẽ tính lặp lại, thành O(2ⁿ).",
+   "samples": 2,
+   "examples": "n = 5  →  8\nn = 1  →  1",
+   "tests": [
+    {
+     "label": "n = 5",
+     "code": "return Solution.climbStairs(5);",
+     "want": "8"
+    },
+    {
+     "label": "n = 1",
+     "code": "return Solution.climbStairs(1);",
+     "want": "1"
+    },
+    {
+     "label": "n = 2",
+     "code": "return Solution.climbStairs(2);",
+     "want": "2"
+    },
+    {
+     "label": "n = 45",
+     "code": "return Solution.climbStairs(45);",
+     "want": "1836311903"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "form": 10,
+   "formName": "Quy hoạch động cơ bản",
+   "hint": "Kết quả bước này tính từ kết quả các bước trước.",
+   "title": "Đoạn con có tổng lớn nhất",
+   "statement": "Trả về tổng lớn nhất của một đoạn liên tiếp không rỗng.",
+   "starter": "class Solution {\n    static int maxSubArray(int[] a) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static int maxSubArray(int[] a) {\n        int current = a[0], best = a[0];\n        for (int i = 1; i < a.length; i++) {\n            current = Math.max(a[i], current + a[i]);\n            best = Math.max(best, current);\n        }\n        return best;\n    }\n}\n",
+   "explain": "Thuật toán Kadane. current là tổng lớn nhất của đoạn kết thúc tại i: nối a[i] vào đoạn trước, hoặc bắt đầu lại từ a[i] nếu đoạn trước chỉ làm tổng nhỏ đi. best giữ giá trị lớn nhất từng gặp. Khởi tạo bằng a[0] chứ không bằng 0 để đúng khi mảng toàn số âm. O(n), O(1); thử mọi đoạn là O(n²).",
+   "samples": 2,
+   "examples": "a = [-2,1,-3,4,-1,2,1,-5,4]  →  6\na = [-3,-1,-2]  →  -1",
+   "tests": [
+    {
+     "label": "a = [-2,1,-3,4,-1,2,1,-5,4]",
+     "code": "return Solution.maxSubArray(new int[]{-2,1,-3,4,-1,2,1,-5,4});",
+     "want": "6"
+    },
+    {
+     "label": "a = [-3,-1,-2]",
+     "code": "return Solution.maxSubArray(new int[]{-3,-1,-2});",
+     "want": "-1"
+    },
+    {
+     "label": "a = [5]",
+     "code": "return Solution.maxSubArray(new int[]{5});",
+     "want": "5"
+    },
+    {
+     "label": "a = [1,2,3]",
+     "code": "return Solution.maxSubArray(new int[]{1,2,3});",
+     "want": "6"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "form": 11,
+   "formName": "Mảng 2 chiều",
+   "hint": "a.length là số hàng, a[0].length là số cột.",
+   "title": "Tổng từng hàng và từng cột",
+   "statement": "rowSums trả về tổng của mỗi hàng, colSums trả về tổng của mỗi cột.",
+   "starter": "class Solution {\n    static int[] rowSums(int[][] a) {\n        // Viết code ở đây\n        return null;\n    }\n\n    static int[] colSums(int[][] a) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static int[] rowSums(int[][] a) {\n        int[] r = new int[a.length];\n        for (int i = 0; i < a.length; i++)\n            for (int x : a[i]) r[i] += x;\n        return r;\n    }\n\n    static int[] colSums(int[][] a) {\n        int[] c = new int[a[0].length];\n        for (int[] row : a)\n            for (int j = 0; j < row.length; j++) c[j] += row[j];\n        return c;\n    }\n}\n",
+   "explain": "Hai vòng lặp cộng dồn vào mảng kết quả: tổng hàng i cộng vào r[i], tổng cột j cộng vào c[j]. a.length là số hàng, a[0].length là số cột. O(m·n), tối ưu vì phải đọc mọi ô.",
+   "samples": 2,
+   "examples": "a = [[1,2,3],[4,5,6]]  →  [6, 15]\na = [[1,2,3],[4,5,6]]  →  [5, 7, 9]",
+   "tests": [
+    {
+     "label": "a = [[1,2,3],[4,5,6]]",
+     "code": "return Solution.rowSums(new int[][]{{1,2,3},{4,5,6}});",
+     "want": "[6, 15]"
+    },
+    {
+     "label": "a = [[1,2,3],[4,5,6]]",
+     "code": "return Solution.colSums(new int[][]{{1,2,3},{4,5,6}});",
+     "want": "[5, 7, 9]"
+    },
+    {
+     "label": "a = [[7]]",
+     "code": "return Solution.rowSums(new int[][]{{7}});",
+     "want": "[7]"
+    },
+    {
+     "label": "a = [[-1,2],[3,-4]]",
+     "code": "return Solution.colSums(new int[][]{{-1,2},{3,-4}});",
+     "want": "[2, -2]"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "form": 11,
+   "formName": "Mảng 2 chiều",
+   "hint": "a.length là số hàng, a[0].length là số cột.",
+   "title": "Phần tử lớn nhất và vị trí",
+   "statement": "Trả về {hàng, cột} của phần tử lớn nhất, gặp đầu tiên khi duyệt từng hàng từ trái sang phải.",
+   "starter": "class Solution {\n    static int[] maxPosition(int[][] a) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static int[] maxPosition(int[][] a) {\n        int r = 0, c = 0;\n        for (int i = 0; i < a.length; i++)\n            for (int j = 0; j < a[i].length; j++)\n                if (a[i][j] > a[r][c]) {\n                    r = i;\n                    c = j;\n                }\n        return new int[]{r, c};\n    }\n}\n",
+   "explain": "Lưu vị trí (r, c) của số lớn nhất thay vì giá trị, vì từ vị trí lấy lại được giá trị. Chỉ cập nhật khi lớn hơn hẳn (>) nên giữ được vị trí gặp đầu tiên. O(m·n).",
+   "samples": 2,
+   "examples": "a = [[3,9,2],[9,1,4]]  →  [0, 1]\na = [[1,2],[3,4]]  →  [1, 1]",
+   "tests": [
+    {
+     "label": "a = [[3,9,2],[9,1,4]]",
+     "code": "return Solution.maxPosition(new int[][]{{3,9,2},{9,1,4}});",
+     "want": "[0, 1]"
+    },
+    {
+     "label": "a = [[1,2],[3,4]]",
+     "code": "return Solution.maxPosition(new int[][]{{1,2},{3,4}});",
+     "want": "[1, 1]"
+    },
+    {
+     "label": "a = [[-5,-2],[-9,-2]]",
+     "code": "return Solution.maxPosition(new int[][]{{-5,-2},{-9,-2}});",
+     "want": "[0, 1]"
+    },
+    {
+     "label": "a = [[7]]",
+     "code": "return Solution.maxPosition(new int[][]{{7}});",
+     "want": "[0, 0]"
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "form": 11,
+   "formName": "Mảng 2 chiều",
+   "hint": "a.length là số hàng, a[0].length là số cột.",
+   "title": "Chuyển vị ma trận",
+   "statement": "Hàng thành cột, cột thành hàng. a có thể không vuông.",
+   "starter": "class Solution {\n    static int[][] transpose(int[][] a) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static int[][] transpose(int[][] a) {\n        int m = a.length, n = a[0].length;\n        int[][] r = new int[n][m];\n        for (int i = 0; i < m; i++)\n            for (int j = 0; j < n; j++) r[j][i] = a[i][j];\n        return r;\n    }\n}\n",
+   "explain": "Ô a[i][j] chuyển sang r[j][i], nên ma trận kết quả có kích thước n×m (đổi số hàng và số cột). O(m·n).",
+   "samples": 2,
+   "examples": "a = [[1,2,3],[4,5,6]]  →  [[1, 4], [2, 5], [3, 6]]\na = [[1,2],[3,4]]  →  [[1, 3], [2, 4]]",
+   "tests": [
+    {
+     "label": "a = [[1,2,3],[4,5,6]]",
+     "code": "return Solution.transpose(new int[][]{{1,2,3},{4,5,6}});",
+     "want": "[[1, 4], [2, 5], [3, 6]]"
+    },
+    {
+     "label": "a = [[1,2],[3,4]]",
+     "code": "return Solution.transpose(new int[][]{{1,2},{3,4}});",
+     "want": "[[1, 3], [2, 4]]"
+    },
+    {
+     "label": "a = [[5]]",
+     "code": "return Solution.transpose(new int[][]{{5}});",
+     "want": "[[5]]"
+    },
+    {
+     "label": "a = [[1],[2],[3]]",
+     "code": "return Solution.transpose(new int[][]{{1},{2},{3}});",
+     "want": "[[1, 2, 3]]"
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "form": 11,
+   "formName": "Mảng 2 chiều",
+   "hint": "a.length là số hàng, a[0].length là số cột.",
+   "title": "Nhân hai ma trận",
+   "statement": "a có kích thước m×p, b có kích thước p×n. Trả về ma trận tích a × b (m×n).",
+   "starter": "class Solution {\n    static int[][] multiply(int[][] a, int[][] b) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static int[][] multiply(int[][] a, int[][] b) {\n        int m = a.length, p = b.length, n = b[0].length;\n        int[][] r = new int[m][n];\n        for (int i = 0; i < m; i++)\n            for (int j = 0; j < n; j++) {\n                int sum = 0;\n                for (int k = 0; k < p; k++) sum += a[i][k] * b[k][j];\n                r[i][j] = sum;\n            }\n        return r;\n    }\n}\n",
+   "explain": "Ô r[i][j] = hàng i của a \"nhân\" cột j của b: nhân từng cặp a[i][k] × b[k][j] rồi cộng lại, k từ 0 đến p−1. Ví dụ r[0][0] = 1·5 + 2·7 = 19, r[0][1] = 1·6 + 2·8 = 22. Nhân được khi số cột của a bằng số hàng của b (cùng là p), kết quả có m hàng, n cột. Hai vòng ngoài chọn ô (i, j), vòng trong tính tổng: O(m·n·p).",
+   "samples": 2,
+   "examples": "a = [[1,2],[3,4]], b = [[5,6],[7,8]]  →  [[19, 22], [43, 50]]\na = [[1,2,3]], b = [[4],[5],[6]]  →  [[32]]",
+   "tests": [
+    {
+     "label": "a = [[1,2],[3,4]], b = [[5,6],[7,8]]",
+     "code": "return Solution.multiply(new int[][]{{1,2},{3,4}}, new int[][]{{5,6},{7,8}});",
+     "want": "[[19, 22], [43, 50]]"
+    },
+    {
+     "label": "a = [[1,2,3]], b = [[4],[5],[6]]",
+     "code": "return Solution.multiply(new int[][]{{1,2,3}}, new int[][]{{4},{5},{6}});",
+     "want": "[[32]]"
+    },
+    {
+     "label": "a = [[2]], b = [[3]]",
+     "code": "return Solution.multiply(new int[][]{{2}}, new int[][]{{3}});",
+     "want": "[[6]]"
+    },
+    {
+     "label": "a = [[1,0],[0,1]], b = [[9,8],[7,6]]",
+     "code": "return Solution.multiply(new int[][]{{1,0},{0,1}}, new int[][]{{9,8},{7,6}});",
+     "want": "[[9, 8], [7, 6]]"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "form": 11,
+   "formName": "Mảng 2 chiều",
+   "hint": "a.length là số hàng, a[0].length là số cột.",
+   "title": "Tổng hai đường chéo",
+   "statement": "Ma trận vuông. Tính tổng hai đường chéo, phần tử ở giữa chỉ tính một lần.",
+   "starter": "class Solution {\n    static long diagonalSum(int[][] a) {\n        // Viết code ở đây\n        return 0;\n    }\n}\n",
+   "solution": "class Solution {\n    static long diagonalSum(int[][] a) {\n        int n = a.length;\n        long s = 0;\n        for (int i = 0; i < n; i++) {\n            s += a[i][i];\n            if (i != n - 1 - i) s += a[i][n - 1 - i];\n        }\n        return s;\n    }\n}\n",
+   "explain": "Đường chéo chính là a[i][i], đường chéo phụ là a[i][n−1−i]. Khi n lẻ, hai đường chéo cắt nhau ở ô giữa (i = n−1−i) nên chỉ cộng một lần. Một vòng lặp O(n), không cần duyệt cả ma trận O(n²).",
+   "samples": 2,
+   "examples": "a = [[1,2,3],[4,5,6],[7,8,9]]  →  25\na = [[1,2],[3,4]]  →  10",
+   "tests": [
+    {
+     "label": "a = [[1,2,3],[4,5,6],[7,8,9]]",
+     "code": "return Solution.diagonalSum(new int[][]{{1,2,3},{4,5,6},{7,8,9}});",
+     "want": "25"
+    },
+    {
+     "label": "a = [[1,2],[3,4]]",
+     "code": "return Solution.diagonalSum(new int[][]{{1,2},{3,4}});",
+     "want": "10"
+    },
+    {
+     "label": "a = [[7]]",
+     "code": "return Solution.diagonalSum(new int[][]{{7}});",
+     "want": "7"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "form": 11,
+   "formName": "Mảng 2 chiều",
+   "hint": "a.length là số hàng, a[0].length là số cột.",
+   "title": "Xoay ma trận 90°",
+   "statement": "Trả về ma trận mới là a xoay 90° theo chiều kim đồng hồ. a có thể không vuông.",
+   "starter": "class Solution {\n    static int[][] rotate90(int[][] a) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static int[][] rotate90(int[][] a) {\n        int m = a.length, n = a[0].length;\n        int[][] r = new int[n][m];\n        for (int i = 0; i < m; i++)\n            for (int j = 0; j < n; j++) r[j][m - 1 - i] = a[i][j];\n        return r;\n    }\n}\n",
+   "explain": "Xoay theo chiều kim đồng hồ thì hàng i trở thành cột m−1−i: r[j][m−1−i] = a[i][j]. Ma trận m×n thành n×m, nên cần mảng mới. O(m·n). Nếu ma trận vuông và đề yêu cầu xoay tại chỗ thì chuyển vị rồi đảo từng hàng, O(n²) thời gian, O(1) bộ nhớ.",
+   "samples": 2,
+   "examples": "a = [[1,2],[3,4]]  →  [[3, 1], [4, 2]]\na = [[1,2,3],[4,5,6],[7,8,9]]  →  [[7, 4, 1], [8, 5, 2], [9, 6, 3]]",
+   "tests": [
+    {
+     "label": "a = [[1,2],[3,4]]",
+     "code": "return Solution.rotate90(new int[][]{{1,2},{3,4}});",
+     "want": "[[3, 1], [4, 2]]"
+    },
+    {
+     "label": "a = [[1,2,3],[4,5,6],[7,8,9]]",
+     "code": "return Solution.rotate90(new int[][]{{1,2,3},{4,5,6},{7,8,9}});",
+     "want": "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]"
+    },
+    {
+     "label": "a = [[1,2,3],[4,5,6]]",
+     "code": "return Solution.rotate90(new int[][]{{1,2,3},{4,5,6}});",
+     "want": "[[4, 1], [5, 2], [6, 3]]"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "form": 11,
+   "formName": "Mảng 2 chiều",
+   "hint": "a.length là số hàng, a[0].length là số cột.",
+   "title": "Ma trận xoắn ốc",
+   "statement": "Trả về các phần tử theo đường xoắn ốc từ góc trên trái, đi theo chiều kim đồng hồ.",
+   "starter": "class Solution {\n    static List<Integer> spiral(int[][] a) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static List<Integer> spiral(int[][] a) {\n        List<Integer> out = new ArrayList<>();\n        int top = 0, bottom = a.length - 1, left = 0, right = a[0].length - 1;\n        while (top <= bottom && left <= right) {\n            for (int j = left; j <= right; j++) out.add(a[top][j]);\n            top++;\n            for (int i = top; i <= bottom; i++) out.add(a[i][right]);\n            right--;\n            if (top <= bottom) {\n                for (int j = right; j >= left; j--) out.add(a[bottom][j]);\n                bottom--;\n            }\n            if (left <= right) {\n                for (int i = bottom; i >= top; i--) out.add(a[i][left]);\n                left++;\n            }\n        }\n        return out;\n    }\n}\n",
+   "explain": "Giữ 4 biên top, bottom, left, right. Đi hết hàng trên, cột phải, hàng dưới, cột trái; đi xong cạnh nào thì thu biên đó vào. Hai điều kiện if để không đi lại khi chỉ còn một hàng hoặc một cột. Mỗi ô đi qua đúng một lần: O(m·n).",
+   "samples": 2,
+   "examples": "a = [[1,2,3],[4,5,6],[7,8,9]]  →  [1, 2, 3, 6, 9, 8, 7, 4, 5]\na = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]  →  [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]",
+   "tests": [
+    {
+     "label": "a = [[1,2,3],[4,5,6],[7,8,9]]",
+     "code": "return Solution.spiral(new int[][]{{1,2,3},{4,5,6},{7,8,9}});",
+     "want": "[1, 2, 3, 6, 9, 8, 7, 4, 5]"
+    },
+    {
+     "label": "a = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]",
+     "code": "return Solution.spiral(new int[][]{{1,2,3,4},{5,6,7,8},{9,10,11,12}});",
+     "want": "[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]"
+    },
+    {
+     "label": "a = [[1],[2],[3]]",
+     "code": "return Solution.spiral(new int[][]{{1},{2},{3}});",
+     "want": "[1, 2, 3]"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "form": 12,
+   "formName": "In hình",
+   "hint": "Tìm công thức số khoảng trắng và số ký tự theo chỉ số dòng i.",
+   "title": "In tam giác sao",
+   "statement": "In ra tam giác cân cao n dòng bằng System.out.println.",
+   "starter": "class Solution {\n    static void printTriangle(int n) {\n        // Viết code ở đây\n    }\n}\n",
+   "solution": "class Solution {\n    static void printTriangle(int n) {\n        for (int i = 1; i <= n; i++)\n            System.out.println(\" \".repeat(n - i) + \"*\".repeat(2 * i - 1));\n    }\n}\n",
+   "explain": "Dòng thứ i (đếm từ 1) có n−i khoảng trắng và 2i−1 dấu sao. O(n²), đúng bằng số ký tự phải in.",
+   "samples": 2,
+   "examples": "n = 3  →    *\n ***\n*****\nn = 1  →  *",
+   "tests": [
+    {
+     "label": "n = 3",
+     "code": "return capture(() -> Solution.printTriangle(3));",
+     "want": "  *\n ***\n*****"
+    },
+    {
+     "label": "n = 1",
+     "code": "return capture(() -> Solution.printTriangle(1));",
+     "want": "*"
+    },
+    {
+     "label": "n = 4",
+     "code": "return capture(() -> Solution.printTriangle(4));",
+     "want": "   *\n  ***\n *****\n*******"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "form": 12,
+   "formName": "In hình",
+   "hint": "Tìm công thức số khoảng trắng và số ký tự theo chỉ số dòng i.",
+   "title": "Tam giác Pascal",
+   "statement": "Trả về n dòng đầu của tam giác Pascal.",
+   "starter": "class Solution {\n    static List<List<Long>> pascal(int n) {\n        // Viết code ở đây\n        return null;\n    }\n}\n",
+   "solution": "class Solution {\n    static List<List<Long>> pascal(int n) {\n        List<List<Long>> rows = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            List<Long> row = new ArrayList<>();\n            for (int j = 0; j <= i; j++)\n                row.add(j == 0 || j == i ? 1L : rows.get(i - 1).get(j - 1) + rows.get(i - 1).get(j));\n            rows.add(row);\n        }\n        return rows;\n    }\n}\n",
+   "explain": "Hai đầu mỗi dòng là 1, mỗi ô ở giữa bằng tổng hai ô ngay phía trên ở dòng trước. Dùng Long vì các số tăng rất nhanh. O(n²), bằng số phần tử phải sinh.",
+   "samples": 2,
+   "examples": "n = 4  →  [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]]\nn = 1  →  [[1]]",
+   "tests": [
+    {
+     "label": "n = 4",
+     "code": "return Solution.pascal(4);",
+     "want": "[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]]"
+    },
+    {
+     "label": "n = 1",
+     "code": "return Solution.pascal(1);",
+     "want": "[[1]]"
+    },
+    {
+     "label": "dòng thứ 6 (n = 6)",
+     "code": "return Solution.pascal(6).get(5);",
+     "want": "[1, 5, 10, 10, 5, 1]"
+    },
+    {
+     "label": "n = 0",
+     "code": "return Solution.pascal(0);",
+     "want": "[]"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "title": "Dãy số 2, 6, 12…",
+   "question": "2, 6, 12, 20, 30, … số tiếp theo là?",
+   "options": [
+    "40",
+    "42",
+    "44",
+    "36"
+   ],
+   "answer": 1,
+   "explain": "Dãy n × (n+1): 1×2, 2×3, …, 6×7."
+  },
+  {
+   "id": "q2",
+   "title": "Dãy số 1, 1, 2…",
+   "question": "1, 1, 2, 3, 5, 8, … số tiếp theo là?",
+   "options": [
+    "11",
+    "12",
+    "13",
+    "15"
+   ],
+   "answer": 2,
+   "explain": "Mỗi số bằng tổng hai số trước."
+  },
+  {
+   "id": "q3",
+   "title": "8 viên bi",
+   "question": "8 viên bi giống nhau, 1 viên nặng hơn. Dùng cân đĩa, cần ít nhất mấy lần cân để chắc chắn tìm ra?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "explain": "Cân 3 với 3. Bằng nhau thì cân 2 viên còn lại; lệch thì lấy 3 viên bên nặng, cân 1 với 1."
+  },
+  {
+   "id": "q4",
+   "title": "Ốc sên leo giếng",
+   "question": "Giếng sâu 10 m. Ban ngày ốc leo 3 m, ban đêm tụt 2 m. Ngày thứ mấy ốc ra khỏi giếng?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "answer": 1,
+   "explain": "Sau 7 ngày đêm còn ở 7 m; ngày thứ 8 leo 3 m là tới 10 m."
+  },
+  {
+   "id": "q5",
+   "title": "5 máy 5 phút",
+   "question": "5 máy làm 5 sản phẩm trong 5 phút. 100 máy làm 100 sản phẩm trong bao lâu?",
+   "options": [
+    "1 phút",
+    "5 phút",
+    "20 phút",
+    "100 phút"
+   ],
+   "answer": 1,
+   "explain": "Mỗi máy làm 1 sản phẩm mất 5 phút."
+  },
+  {
+   "id": "q6",
+   "title": "Số khác loại",
+   "question": "Số nào khác loại: 3, 5, 7, 9, 11?",
+   "options": [
+    "5",
+    "7",
+    "9",
+    "11"
+   ],
+   "answer": 2,
+   "explain": "9 không phải số nguyên tố."
+  },
+  {
+   "id": "q7",
+   "title": "Bắt tay",
+   "question": "30 người, mỗi cặp bắt tay đúng một lần. Có bao nhiêu cái bắt tay?",
+   "options": [
+    "435",
+    "870",
+    "450",
+    "900"
+   ],
+   "answer": 0,
+   "explain": "30 × 29 / 2 = 435."
+  },
+  {
+   "id": "q8",
+   "title": "Độ phức tạp vòng lặp",
+   "question": "for i từ 0 đến n-1, for j từ i đến n-1: làm một việc O(1). Độ phức tạp là?",
+   "options": [
+    "O(n)",
+    "O(n log n)",
+    "O(n²)",
+    "O(2ⁿ)"
+   ],
+   "answer": 2,
+   "explain": "Khoảng n²/2 lần lặp."
+  },
+  {
+   "id": "q9",
+   "title": "Tìm kiếm nhị phân",
+   "question": "Độ phức tạp của tìm kiếm nhị phân trên mảng đã sắp xếp?",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n)",
+    "O(n log n)"
+   ],
+   "answer": 1,
+   "explain": "Mỗi bước bỏ đi một nửa."
+  },
+  {
+   "id": "q10",
+   "title": "HashMap.get",
+   "question": "Độ phức tạp trung bình của HashMap.get trong Java?",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n)",
+    "O(n²)"
+   ],
+   "answer": 0,
+   "explain": "Tính hash để đến thẳng ô chứa."
+  }
+ ]
+}
